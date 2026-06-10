@@ -127,6 +127,9 @@ commonMain.dependencies {
 ### Dark Mode
 ![DarkMode](Image/DarkModeScreen.jpeg)
 
+## Video Demo
+https://youtube.com/shorts/xqEgh2z68Vg?feature=share
+
 ---
 
 ## Cara Menjalankan
