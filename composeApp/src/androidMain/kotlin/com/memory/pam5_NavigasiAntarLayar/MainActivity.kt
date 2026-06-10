@@ -1,5 +1,4 @@
-package com.memory.pam3_myprofileapp
-
+package com.memory.pam5_NavigasiAntarLayar
 import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
