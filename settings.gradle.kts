@@ -1,4 +1,4 @@
-rootProject.name = "PAM3_MyProfileApp"
+rootProject.name = "PAM5_NavigasiAntarLayar"
 enableFeaturePreview("TYPESAFE_PROJECT_ACCESSORS")
 
 pluginManagement {

@@ -42,6 +42,7 @@ kotlin {
             implementation(libs.compose.uiToolingPreview)
             implementation(libs.androidx.lifecycle.viewmodelCompose)
             implementation(libs.androidx.lifecycle.runtimeCompose)
+            implementation(libs.androidx.navigation.compose)
         }
         commonTest.dependencies {
             implementation(libs.kotlin.test)
@@ -54,11 +55,11 @@ kotlin {
 }
 
 android {
-    namespace = "com.memory.pam3_myprofileapp"
+    namespace = "com.memory.pam5_NavigasiAntarLayar"
     compileSdk = libs.versions.android.compileSdk.get().toInt()
 
     defaultConfig {
-        applicationId = "com.memory.pam3_myprofileapp"
+        applicationId = "com.memory.pam5_NavigasiAntarLayar"
         minSdk = libs.versions.android.minSdk.get().toInt()
         targetSdk = libs.versions.android.targetSdk.get().toInt()
         versionCode = 1
@@ -86,11 +87,11 @@ dependencies {
 
 compose.desktop {
     application {
-        mainClass = "com.memory.pam3_myprofileapp.MainKt"
+        mainClass = "com.memory.pam5_NavigasiAntarLayar.MainKt"
 
         nativeDistributions {
             targetFormats(TargetFormat.Dmg, TargetFormat.Msi, TargetFormat.Deb)
-            packageName = "com.memory.pam3_myprofileapp"
+            packageName = "com.memory.pam5_NavigasiAntarLayar"
             packageVersion = "1.0.0"
         }
     }

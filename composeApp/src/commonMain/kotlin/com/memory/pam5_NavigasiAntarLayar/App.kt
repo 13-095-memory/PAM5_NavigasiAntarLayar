@@ -1,4 +1,4 @@
-package com.memory.pam3_myprofileapp
+package com.memory.pam5_NavigasiAntarLayar
 
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.darkColorScheme
@@ -6,17 +6,17 @@ import androidx.compose.material3.lightColorScheme
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
 import androidx.lifecycle.viewmodel.compose.viewModel
+import com.memory.pam5_NavigasiAntarLayar.navigation.AppNavigation
+import com.memory.pam5_NavigasiAntarLayar.viewmodel.ThemeViewModel
 
 @Composable
 fun App() {
-    // ViewModel dibuat di sini supaya bisa dipakai App & ProfileScreen
-    val viewModel: ProfileViewModel = viewModel()
-    val uiState = viewModel.uiState.collectAsState().value
+    val themeViewModel: ThemeViewModel = viewModel()
+    val isDarkMode = themeViewModel.isDarkMode.collectAsState().value
 
-    // Pilih color scheme berdasarkan state isDarkMode
     MaterialTheme(
-        colorScheme = if (uiState.isDarkMode) darkColorScheme() else lightColorScheme()
+        colorScheme = if (isDarkMode) darkColorScheme() else lightColorScheme()
     ) {
-        ProfileScreen(viewModel = viewModel)
+        AppNavigation(themeViewModel = themeViewModel)
     }
 }

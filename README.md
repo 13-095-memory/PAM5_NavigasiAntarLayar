@@ -1,48 +1,149 @@
-This is a Kotlin Multiplatform project targeting Android, iOS, Desktop (JVM).
+# PAM5 — Navigasi Antar Layar
+### Multi-Screen Navigation di Compose Multiplatform
 
-* [/composeApp](./composeApp/src) is for code that will be shared across your Compose Multiplatform applications.
-  It contains several subfolders:
-  - [commonMain](./composeApp/src/commonMain/kotlin) is for code that’s common for all targets.
-  - Other folders are for Kotlin code that will be compiled for only the platform indicated in the folder name.
-    For example, if you want to use Apple’s CoreCrypto for the iOS part of your Kotlin app,
-    the [iosMain](./composeApp/src/iosMain/kotlin) folder would be the right place for such calls.
-    Similarly, if you want to edit the Desktop (JVM) specific part, the [jvmMain](./composeApp/src/jvmMain/kotlin)
-    folder is the appropriate location.
+**Nama:** Memory Simanjuntak  
+**NIM:** 123140095  
+**Program Studi:** Teknik Informatika
+---
 
-* [/iosApp](./iosApp/iosApp) contains iOS applications. Even if you’re sharing your UI with Compose Multiplatform,
-  you need this entry point for your iOS app. This is also where you should add SwiftUI code for your project.
+## Deskripsi
 
-### Build and Run Android Application
-
-To build and run the development version of the Android app, use the run configuration from the run widget
-in your IDE’s toolbar or build it directly from the terminal:
-- on macOS/Linux
-  ```shell
-  ./gradlew :composeApp:assembleDebug
-  ```
-- on Windows
-  ```shell
-  .\gradlew.bat :composeApp:assembleDebug
-  ```
-
-### Build and Run Desktop (JVM) Application
-
-To build and run the development version of the desktop app, use the run configuration from the run widget
-in your IDE’s toolbar or run it directly from the terminal:
-- on macOS/Linux
-  ```shell
-  ./gradlew :composeApp:run
-  ```
-- on Windows
-  ```shell
-  .\gradlew.bat :composeApp:run
-  ```
-
-### Build and Run iOS Application
-
-To build and run the development version of the iOS app, use the run configuration from the run widget
-in your IDE’s toolbar or open the [/iosApp](./iosApp) directory in Xcode and run it from there.
+Tugas ini merupakan pengembangan dari PAM4 (MVVM) dengan menambahkan fitur navigasi multi-screen menggunakan Navigation Component di Compose Multiplatform. Aplikasi yang dikembangkan adalah **MyNotes** — fitur pencatatan yang terintegrasi ke dalam aplikasi profil yang sudah ada sebelumnya.
 
 ---
 
-Learn more about [Kotlin Multiplatform](https://www.jetbrains.com/help/kotlin-multiplatform-dev/get-started.html)…
+## Fitur
+
+| Fitur | Keterangan |
+|---|---|
+| Bottom Navigation | 3 tabs: MyNotes, Favorites, Profile |
+| Note List | Daftar catatan dengan opsi hapus |
+| Note Detail | Detail catatan dengan passing `noteId` sebagai argument |
+| Add Note | Tambah catatan baru via Floating Action Button |
+| Edit Note | Edit catatan dengan passing `noteId` sebagai argument |
+| Back Navigation | Navigasi kembali yang proper dari semua screen |
+| Dark Mode | Toggle dark/light mode dari tab Profile |
+| Edit Profile | Edit nama dan bio profil |
+
+---
+
+## Navigation Flow
+
+```
+Bottom Navigation Tabs
+├── MyNotes (Tab 1)
+│   ├── NoteListScreen
+│   │   ├── → NoteDetailScreen (passing noteId)
+│   │   │   └── → EditNoteScreen (passing noteId)
+│   │   │       └── ← popBackStack()
+│   │   └── FAB → AddNoteScreen
+│   │               └── ← popBackStack()
+├── Favorites (Tab 2)
+│   └── FavoritesScreen
+└── Profile (Tab 3)
+    └── ProfileScreen
+        └── → EditProfileScreen
+            └── ← popBackStack()
+```
+
+---
+
+## Struktur Folder
+
+```
+composeApp/src/commonMain/kotlin/com/memory/pam5_NavigasiAntarLayar/
+├── navigation/
+│   ├── AppNavigation.kt       # NavHost, NavController, BottomNav
+│   └── Screen.kt              # Sealed class untuk semua routes
+├── screens/
+│   ├── notes/
+│   │   ├── NoteListScreen.kt
+│   │   ├── NoteDetailScreen.kt
+│   │   ├── AddNoteScreen.kt
+│   │   └── EditNoteScreen.kt
+│   ├── favorites/
+│   │   └── FavoritesScreen.kt
+│   └── profile/
+│       └── ProfilScreen.kt
+└── viewmodel/
+    ├── Note.kt
+    ├── NoteViewModel.kt
+    ├── ProfileViewModel.kt
+    ├── ProfileUiState.kt
+    └── ThemeViewModel.kt
+```
+
+---
+
+## Teknologi
+
+- **Kotlin Multiplatform (KMP)**
+- **Compose Multiplatform 1.10.0**
+- **Navigation Compose** `org.jetbrains.androidx.navigation:navigation-compose:2.8.0-alpha10`
+- **ViewModel + StateFlow** (MVVM Pattern)
+- **Material 3**
+
+---
+
+## Dependency Tambahan
+
+```toml
+# libs.versions.toml
+androidx-navigation = "2.8.0-alpha10"
+
+[libraries]
+androidx-navigation-compose = { module = "org.jetbrains.androidx.navigation:navigation-compose", version.ref = "androidx-navigation" }
+```
+
+```kotlin
+// build.gradle.kts
+commonMain.dependencies {
+    implementation(libs.androidx.navigation.compose)
+}
+```
+
+---
+
+## Screenshot
+
+### MyNotes Screen
+![MyNotesScreen](Image/MyNotesScreen.jpeg)
+
+### Note Detail Screen
+![NoteDetailScreen](Image/NoteDetailScreen.jpeg)
+
+### Add Note Screen
+![AddNoteScreen](Image/AddNoteScreen.jpeg)
+
+### Edit Note Screen
+![EditNoteScreen](Image/EditNoteScreen.jpeg)
+
+### Favorites Screen
+![FavoritesScreen](Image/FavoritesScreen.jpeg)
+
+### Profile Screen
+![ProfileScreen](Image/ProfileScreen.jpeg)
+
+### Dark Mode
+![DarkMode](Image/DarkModeScreen.jpeg)
+
+---
+
+## Cara Menjalankan
+
+1. Clone repository
+```bash
+git clone https://github.com/13-095-memory/PAM5_NavigasiAntarLayar.git
+```
+
+2. Buka di Android Studio
+3. Sync Gradle
+4. Run di emulator atau device Android
+
+---
+
+## Referensi
+
+- [Navigation in Compose — developer.android.com](https://developer.android.com/jetpack/compose/navigation)
+- [Navigate with arguments — developer.android.com](https://developer.android.com/guide/navigation/navigation-pass-data)
+- Materi Pertemuan 5 — Navigasi Antar Layar, IF25-22017 ITERA
